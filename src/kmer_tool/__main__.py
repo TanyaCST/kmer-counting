@@ -17,6 +17,11 @@ def main():
         parser.error("k must be positive")
 
     counts = {} # if you are using direct addressing, you'll want to change this to a list
+
+    # Store the file name and output path pattern
+    file_name = args.input.name.split(".")[0]
+    output_path = args.output / f"{file_name}.txt"
+    
     # Read fastq
     with gzip.open(args.input, "rt") as handle:
         # Read first line
@@ -34,9 +39,14 @@ def main():
             if set(seq) - set("ACGTN"):
                 exit("input must contain uppercase A/C/G/T, N, and whitespace only")
 
-            print(f"ID: {header[1:]} | Length: {len(seq)}")
+            # print(f"ID: {header[1:]} | Length: {len(seq)}")
 
             counts = count_kmers(seq, args.k)
+
+            with open(output_path, "w", encoding="utf-8") as file:
+                for kmer in counts.keys():
+                    file.write(f"ID: {header[1:]} | Length: {len(seq)}")
+                    file.write(f"{kmer} : {counts[kmer]}\n")
 
             # read the next line
             header = handle.readline().strip()
@@ -45,11 +55,9 @@ def main():
     # print(counts)
 
     # Store counts into a file in my github repo
-    file_name = args.input.name.split(".")[0]
-    output_path = args.output / f"{file_name}.txt"
-    with open(output_path, "w", encoding="utf-8") as file:
-        for kmer in counts.keys():
-            file.write(f"{kmer} : {counts[kmer]}\n")
+    # with open(output_path, "w", encoding="utf-8") as file:
+    #     for kmer in counts.keys():
+    #         file.write(f"{kmer} : {counts[kmer]}\n")
 
 
 if __name__ == "__main__":
