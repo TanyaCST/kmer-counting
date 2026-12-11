@@ -48,8 +48,7 @@ def main():
     file_name = args.input.name.split(".")[0]
     output_path = args.output / f"{file_name}.txt"
     with open(output_path, "w", encoding="utf-8") as file:
-        for line in counts:
-            file.write(line)
+        file.write(counts)
 
 
 if __name__ == "__main__":
