@@ -1,4 +1,4 @@
-def count_kmers(text: str, k: int) -> dict[str, int]:
+def count_kmers(text: str, k: int, counts) -> dict[str, int]:
     """Count overlapping, case-sensitive k-mers in uppercase DNA text.
 
     Return only observed k-mers with positive integer counts. Return an empty
@@ -9,7 +9,7 @@ def count_kmers(text: str, k: int) -> dict[str, int]:
     if len(text) < k:
         return {}
 
-    kmers = {}
+    kmers = counts
 
     # Update kmer frequency based on the text
     for i in range(len(text)-k+1):
