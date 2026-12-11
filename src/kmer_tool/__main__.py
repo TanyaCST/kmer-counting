@@ -10,7 +10,7 @@ from .counter import count_kmers
 def main():
     parser = argparse.ArgumentParser(description="Count overlapping DNA k-mers")
     parser.add_argument("--input", required=True, type=Path)
-    # parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--k", required=True, type=int)
     args = parser.parse_args()
     if args.k < 1:
@@ -42,7 +42,12 @@ def main():
             header = handle.readline().strip()
 
     # You probably don't want to print them! Think about what we want to do with these counts.
-    print(counts)
+    # print(counts)
+
+    # Store counts into a file in my github repo
+    with open(f"{parser.output}/{parser.input.stem.prefix}", "w", encoding="utf-8") as file:
+        for line in counts:
+            file.write(line)
 
 
 if __name__ == "__main__":
