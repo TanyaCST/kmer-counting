@@ -49,7 +49,7 @@ def main():
     output_path = args.output / f"{file_name}.txt"
     with open(output_path, "w", encoding="utf-8") as file:
         for kmer in counts.keys():
-            file.write(f"{kmer} : {counts[kmer]}"\n)
+            file.write(f"{kmer} : {counts[kmer]}\n")
 
 
 if __name__ == "__main__":
