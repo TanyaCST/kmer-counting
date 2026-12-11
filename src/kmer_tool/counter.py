@@ -13,9 +13,10 @@ def count_kmers(text: str, k: int, counts) -> dict[str, int]:
 
     # Update kmer frequency based on the text
     for i in range(len(text)-k+1):
-        if text[i:i+k] not in kmers.keys():
-            kmers[text[i:i+k]] = 1
+        kmer = text[i:i+k]
+        if kmer not in kmers.keys():
+            kmers[kmer] = kmers.get(kmer, 0) + 1
         else:
-            kmers[text[i:i+k]] += 1
+            kmers[kmer] = kmers.get(kmer, 0) + 1
 
     return kmers
