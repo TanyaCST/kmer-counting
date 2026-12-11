@@ -45,7 +45,7 @@ def main():
     # print(counts)
 
     # Store counts into a file in my github repo
-    with open(f"{parser.output}/{parser.input.stem.prefix}", "w", encoding="utf-8") as file:
+    with open(f"{parser.output}/{parser.input.name.split(".")[0]}.txt", "w", encoding="utf-8") as file:
         for line in counts:
             file.write(line)
 
