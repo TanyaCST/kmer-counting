@@ -41,23 +41,27 @@ def main():
 
             # print(f"ID: {header[1:]} | Length: {len(seq)}")
 
-            counts = count_kmers(seq, args.k)
+            for segment in seq.split("N"):
+                if len(segment) >= args.k:
+                    counts = count_kmers(segment, args.k, counts)
 
-            with open(output_path, "w", encoding="utf-8") as file:
-                file.write(f"ID: {header[1:]} | Length: {len(seq)}\n")
-                for kmer in counts.keys():
-                    file.write(f"{kmer} : {counts[kmer]}\n")
+            # counts = count_kmers(seq, args.k)
+
+            # with open(output_path, "w", encoding="utf-8") as file:
+            #     file.write(f"ID: {header[1:]} | Length: {len(seq)}\n")
+            #     for kmer in counts.keys():
+            #         file.write(f"{kmer} : {counts[kmer]}\n")
 
             # read the next line
             header = handle.readline().strip()
 
     # You probably don't want to print them! Think about what we want to do with these counts.
-    # print(counts)
+    print(counts)
 
     # Store counts into a file in my github repo
-    # with open(output_path, "w", encoding="utf-8") as file:
-    #     for kmer in counts.keys():
-    #         file.write(f"{kmer} : {counts[kmer]}\n")
+    with open(output_path, "w", encoding="utf-8") as file:
+        for kmer in counts.keys():
+            file.write(f"{kmer} : {counts[kmer]}\n")
 
 
 if __name__ == "__main__":
