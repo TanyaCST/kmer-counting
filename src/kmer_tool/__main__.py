@@ -44,8 +44,8 @@ def main():
             counts = count_kmers(seq, args.k)
 
             with open(output_path, "w", encoding="utf-8") as file:
+                file.write(f"ID: {header[1:]} | Length: {len(seq)}\n")
                 for kmer in counts.keys():
-                    file.write(f"ID: {header[1:]} | Length: {len(seq)}")
                     file.write(f"{kmer} : {counts[kmer]}\n")
 
             # read the next line
