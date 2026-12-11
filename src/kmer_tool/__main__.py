@@ -10,7 +10,7 @@ from .counter import count_kmers
 def main():
     parser = argparse.ArgumentParser(description="Count overlapping DNA k-mers")
     parser.add_argument("--input", required=True, type=Path)
-    parser.add_argument("--output", required=True, type=Path)
+    # parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--k", required=True, type=int)
     args = parser.parse_args()
     if args.k < 1:
@@ -19,8 +19,8 @@ def main():
     counts = {} # if you are using direct addressing, you'll want to change this to a list
 
     # Store the file name and output path pattern
-    file_name = args.input.name.split(".")[0]
-    output_path = args.output / f"{file_name}.txt"
+    # file_name = args.input.name.split(".")[0]
+    # output_path = args.output / f"{file_name}.txt"
     
     # Read fastq
     with gzip.open(args.input, "rt") as handle:
@@ -59,9 +59,9 @@ def main():
     print(counts)
 
     # Store counts into a file in my github repo
-    with open(output_path, "w", encoding="utf-8") as file:
-        for kmer in counts.keys():
-            file.write(f"{kmer} : {counts[kmer]}\n")
+    # with open(output_path, "w", encoding="utf-8") as file:
+    #     for kmer in counts.keys():
+    #         file.write(f"{kmer} : {counts[kmer]}\n")
 
 
 if __name__ == "__main__":
