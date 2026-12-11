@@ -42,13 +42,13 @@ def main():
             header = handle.readline().strip()
 
     # You probably don't want to print them! Think about what we want to do with these counts.
-    # print(counts)
+    print(counts)
 
     # Store counts into a file in my github repo
-    file_name = args.input.name.split(".")[0]
-    output_path = args.output / f"{file_name}.txt"
-    with open(output_path, "w", encoding="utf-8") as file:
-        file.write(counts)
+    # file_name = args.input.name.split(".")[0]
+    # output_path = args.output / f"{file_name}.txt"
+    # with open(output_path, "w", encoding="utf-8") as file:
+    #     file.write(counts)
 
 
 if __name__ == "__main__":
