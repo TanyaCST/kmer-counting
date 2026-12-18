@@ -5,7 +5,7 @@ def mapping(genome: str, k:int):
 def shuffle(map_result):
     kmers = {}
 
-    for kmer, count in map_ressult:
+    for kmer, count in map_result:
         if kmer not in kmers:
             kmers[kmer] = []
         kmers[kmer].append(count)
